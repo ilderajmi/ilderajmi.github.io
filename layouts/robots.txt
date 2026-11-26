@@ -1,5 +1,14 @@
+# Content signals: what this site permits crawlers to do with its content.
+#   search    - building a search index and returning links with short excerpts
+#   ai-input  - reading pages to ground an AI answer (RAG, AI search, agent lookup)
+#   ai-train  - training or fine-tuning a model
+#   use       - how the content may be consumed: immediate, reference, or full
+# This is a statement of permission, not an access control mechanism.
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
 Allow: /
 Disallow: /drafts/
 Disallow: /cdn-cgi/
+
 Sitemap: {{ .Site.BaseURL }}sitemap.xml
