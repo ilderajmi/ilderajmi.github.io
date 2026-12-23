@@ -39,6 +39,24 @@
         {{- $content = replaceRE `<p><strong>(一笔拒付的成本分三层：[^<]+)</strong>\s*([^<]+)</p>` `<div class="keyline"><p>${1}</p></div><p>${2}</p>` $content -}}
       {{- end -}}
       {{ $content | safeHTML }}
+      {{- $payTags := slice "拒付" "拒付与争议" "支付风控" "跨境支付" "支付运营" "支付集成" "3ds" "stripe-connect" "chargeback" "disputes" -}}
+      {{- $isPayPost := false -}}
+      {{- range .Params.tags -}}
+        {{- if in $payTags (lower .) -}}{{- $isPayPost = true -}}{{- end -}}
+      {{- end -}}
+      {{- if and $inLog $isPayPost }}
+      <aside class="sequre-cta" aria-label="SeQure 延伸工具与知识库">
+        <div class="sequre-cta-copy">
+          <strong>把这篇文章落到你自己的账面上</strong>
+          <p>用 SeQure 计算器估算每月拒付真实成本，或查阅中英对照的拒付机制与规则词条。</p>
+        </div>
+        <div class="sequre-cta-actions">
+          <a class="btn btn-primary btn-sm" href="https://sequre.paymond.me/chargeback-cost-calculator/?utm_source=blog&utm_medium=referral&utm_campaign=post_cta">打开成本计算器</a>
+          <a class="btn btn-line btn-sm" href="https://wiki.sequre.paymond.me/zh/?utm_source=blog&utm_medium=referral&utm_campaign=post_cta">查阅 SeQure 知识库</a>
+          <a class="btn btn-line btn-sm" href="https://sequre.paymond.me/services/chargeback-review/?utm_source=blog&utm_medium=referral&utm_campaign=post_cta">了解 $149 复核</a>
+        </div>
+      </aside>
+      {{- end }}
       {{- if $inLog }}{{ partial "ff/post-next.html" (dict "page" . "all" $all) }}{{ end }}
     </div>
   </article>

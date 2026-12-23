@@ -464,3 +464,8 @@ a.tag:hover { border-color: var(--ink); color: var(--ink); }
 
 /* Preserve readable columns on narrow screens; the labelled region scrolls. */
 .overflow-table .num-table { min-width: 36rem; overflow-wrap: normal; }
+
+.sequre-cta { margin: 2.25rem 0 1.5rem; padding: 1.25rem 1.35rem; border: 1px solid var(--rule); border-top: 2px solid var(--ink); border-radius: var(--r); background: var(--surface); display: grid; gap: 0.85rem; }
+.sequre-cta strong { display: block; font-size: 1.05rem; color: var(--ink); }
+.sequre-cta p { margin: 0.25rem 0 0; font-size: 0.92rem; line-height: 1.55; color: var(--muted); }
+.sequre-cta-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }

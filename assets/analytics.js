@@ -16,7 +16,7 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
-    gtag('set', 'linker', {domains:['sequre.paymond.me'], accept_incoming:true});
+    gtag('set', 'linker', {domains:['sequre.paymond.me', 'wiki.sequre.paymond.me'], accept_incoming:true});
     gtag('js', new Date());
     gtag('config', id, {send_page_view:false, cookie_domain:'paymond.me', allow_google_signals:false, allow_ad_personalization_signals:false, page_location:clean(location.href), page_referrer:clean(document.referrer)});
     gtag('event', 'page_view', {page_location:clean(location.href), page_referrer:clean(document.referrer)});

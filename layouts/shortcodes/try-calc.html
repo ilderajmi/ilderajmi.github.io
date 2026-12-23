@@ -17,6 +17,9 @@
 {{- $fee := .Get "fee" | default "15" | float -}}
 {{- $labor := .Get "labor" | default "10" | float -}}
 {{- $href := .Get "href" | default "https://sequre.paymond.me/chargeback-cost-calculator/" -}}
+{{- $qs := printf "count=%.0f&sale=%.0f&fee=%.0f&staff=%.0f&utm_source=blog&utm_medium=referral&utm_campaign=try_calc" $count $amount $fee $labor -}}
+{{- $sep := cond (in $href "?") "&" "?" -}}
+{{- $fullHref := printf "%s%s%s" $href $sep $qs -}}
 {{- $total := mul $count (add $amount $fee $labor) -}}
 {{- $fmt := "%.0f" -}}
 {{- $id := printf "try-h-%d" .Ordinal -}}
@@ -25,5 +28,5 @@
   <div class="try-eq" aria-label="{{ printf $fmt $count }} 乘以 {{ printf $fmt $amount }} 加 {{ printf $fmt $fee }} 加 {{ printf $fmt $labor }}，约 {{ printf $fmt $total }} 美元">
     <span class="f">{{ printf $fmt $count }}</span><span class="o">×</span><span class="o">(</span><span class="f">${{ printf $fmt $amount }}</span><span class="o">+</span><span class="f a">${{ printf $fmt $fee }}</span><span class="o">+</span><span class="f a">${{ printf $fmt $labor }}</span><span class="o">)</span><span class="o">=</span><span class="r">约 ${{ printf $fmt $total }}</span>
   </div>
-  <div class="try-foot"><span>{{ with .Get "note" }}{{ . }}{{ else }}换成你自己的笔数和金额再算一次。{{ end }}</span><a class="btn btn-primary btn-sm" href="{{ $href }}">打开计算器</a></div>
+  <div class="try-foot"><span>{{ with .Get "note" }}{{ . }}{{ else }}换成你自己的笔数和金额再算一次。{{ end }}</span><a class="btn btn-primary btn-sm" href="{{ $fullHref }}">打开计算器</a></div>
 </section>
