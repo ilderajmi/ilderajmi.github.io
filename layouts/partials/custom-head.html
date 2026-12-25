@@ -19,7 +19,7 @@
 {{- $robots := "index, follow" -}}
 {{- if or .Params.noindex (eq .Kind "404") -}}
   {{- $robots = "noindex, nofollow" -}}
-{{- else if or (and (eq .Kind "taxonomy") (not .Data.Terms)) (and (eq .Kind "term") (not .Pages)) -}}
+{{- else if or (eq .Kind "taxonomy") (eq .Kind "term") -}}
   {{- $robots = "noindex, follow" -}}
 {{- end -}}
 <meta name="robots" content="{{ $robots }}">
